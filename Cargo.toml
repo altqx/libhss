@@ -1,0 +1,33 @@
+[package]
+name = "libhss"
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.88"
+authors = ["altqx"]
+license = "MIT"
+description = "HikariSub Source File (.hss) parser, model, writer, merger, importer, and ASS compiler"
+readme = "README.md"
+repository = "https://github.com/altqx/libhss"
+documentation = "https://docs.rs/libhss"
+keywords = ["hss", "ass", "subtitles", "hikarisub", "parser"]
+categories = ["multimedia::video", "parser-implementations", "text-processing"]
+include = [
+    "/Cargo.toml",
+    "/LICENSE",
+    "/README.md",
+    "/src/**",
+    "/tests/**",
+]
+
+[dependencies]
+getrandom = "0.4"
+memchr = "2.8"
+serde = { version = "1.0", features = ["derive"] }
+serde_json = "1.0"
+sha2 = "0.11"
+
+[lints.rust]
+unsafe_code = "forbid"
+
+[lints.clippy]
+all = { level = "deny", priority = -1 }
