@@ -4,9 +4,10 @@ on:
   push:
     tags:
       - "v*"
+  workflow_dispatch:
 
 permissions:
-  contents: read
+  contents: write
   id-token: write
 
 env:
@@ -37,4 +38,27 @@ jobs:
       - name: Publish to crates.io
         env:
           CARGO_REGISTRY_TOKEN: ${{ steps.auth.outputs.token }}
-        run: cargo publish
+        run: |
+          version=$(cargo metadata --format-version 1 --no-deps | python3 -c '
+          import json, sys
+          pkgs = json.load(sys.stdin)["packages"]
+          print(next(p["version"] for p in pkgs if p["name"] == "libhss"))
+          ')
+          if [[ "${GITHUB_REF_TYPE:-}" == "tag" && "${GITHUB_REF_NAME:-}" != "v${version}" ]]; then
+            echo "::error::tag ${GITHUB_REF_NAME} does not match Cargo.toml version v${version}"
+            exit 1
+          fi
+          if curl -fsS -A "libhss-ci" -o /dev/null "https://crates.io/api/v1/crates/libhss/${version}" 2>/dev/null; then
+            echo "libhss v${version} is already published on crates.io; skipping upload"
+          else
+            cargo publish
+          fi
+
+      - name: Create GitHub Release
+        if: github.ref_type == 'tag'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if ! gh release view "${GITHUB_REF_NAME}" >/dev/null 2>&1; then
+            gh release create "${GITHUB_REF_NAME}" --generate-notes --title "${GITHUB_REF_NAME}"
+          fi

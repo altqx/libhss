@@ -1,5 +1,10 @@
 # libhss
 
+[![crates.io](https://img.shields.io/crates/v/libhss.svg)](https://crates.io/crates/libhss)
+[![docs.rs](https://docs.rs/libhss/badge.svg)](https://docs.rs/libhss)
+[![CI](https://github.com/altqx/libhss/actions/workflows/ci.yml/badge.svg)](https://github.com/altqx/libhss/actions/workflows/ci.yml)
+[![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
+
 Pure-Rust parser, document model, writer, three-way merger, ASS importer, validator, and ASS compiler for HikariSub Source Files (`.hss`).
 
 `.hss` is a plain-text subtitle source format designed for hand editing and Git workflows. One file holds script metadata, styles, dialogue lines, karaoke syllables, notes, groups, templates, node graphs, effects, motion tracks, chapters, and mux recipes. Generated subtitle lines are build output rather than source state, while manual edits to generated lines are stored as `[change]` blocks.
