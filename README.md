@@ -9,6 +9,8 @@ Pure-Rust parser, document model, writer, three-way merger, ASS importer, valida
 
 `.hss` is a plain-text subtitle source format designed for hand editing and Git workflows. One file holds script metadata, styles, dialogue lines, karaoke syllables, notes, groups, templates, node graphs, effects, motion tracks, chapters, and mux recipes. Generated subtitle lines are build output rather than source state, while manual edits to generated lines are stored as `[change]` blocks.
 
+[Lean more](https://hikarisub.org/en/docs/basics/hss)
+
 ## What is included
 
 - **Parser and writer** (`parse_hss`, `parse_hss_with_limits`, `encode_hss`, `encode_block`): full `.hss` v1 grammar, bounded parse limits for untrusted input, structured diagnostics with line/column positions, and span-preserving serialization that keeps unchanged blocks and comments verbatim.
